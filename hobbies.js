@@ -119,3 +119,13 @@
         }, totalDuration);
       });
     })();
+
+    /* ── DELAYED VIDEO PLAYBACK ─────────────────────────── */
+    window.addEventListener('load', () => {
+      const bgVideo = document.querySelector('.video-bg video');
+      if (bgVideo) {
+        setTimeout(() => {
+          bgVideo.play().catch(err => console.log("Auto-play blocked:", err));
+        }, 800); // 0.8s delay
+      }
+    });
